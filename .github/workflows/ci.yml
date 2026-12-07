@@ -104,7 +104,7 @@ jobs:
         run: dotnet build BookIt.slnx --no-restore --configuration Release
 
       - name: Unit tests
-        run: dotnet test tests/BookIt.UnitTests/BookIt.UnitTests.csproj --no-build --configuration Release --logger "console;verbosity=normal"
+        run: dotnet test --project tests/BookIt.UnitTests/BookIt.UnitTests.csproj --no-build --configuration Release
 
       # Integration tests boot the real API host (WebApplicationFactory) against the SQL Server
       # service container above. Config is passed as environment variables using the double
@@ -119,7 +119,7 @@ jobs:
           Jwt__Secret: ${{ secrets.JWT_SECRET }}
           Jwt__Issuer: BookIt.Api
           Jwt__Audience: BookIt.Client
-        run: dotnet test tests/BookIt.IntegrationTests/BookIt.IntegrationTests.csproj --no-build --configuration Release --logger "console;verbosity=normal"
+        run: dotnet test --project tests/BookIt.IntegrationTests/BookIt.IntegrationTests.csproj --no-build --configuration Release
 
   # Proves both Dockerfiles still build from a clean checkout. Images are built and thrown away —
   # nothing is pushed to a registry, so no registry credentials are needed anywhere.

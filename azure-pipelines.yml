@@ -118,9 +118,9 @@ stages:
             displayName: "dotnet build"
 
           - script: >-
-              dotnet test tests/BookIt.UnitTests/BookIt.UnitTests.csproj
+              dotnet test --project tests/BookIt.UnitTests/BookIt.UnitTests.csproj
               --no-build --configuration $(buildConfiguration)
-              --logger trx --results-directory $(Agent.TempDirectory)
+              --report-xunit-trx --results-directory $(Agent.TempDirectory)
             displayName: "Unit tests"
 
           # Integration tests boot the real API host (WebApplicationFactory) against the SQL
@@ -132,9 +132,9 @@ stages:
           # unlike normal variables. Each one must be mapped explicitly under `env:` as below —
           # omitting this is the classic cause of "works locally, empty in the pipeline".
           - script: >-
-              dotnet test tests/BookIt.IntegrationTests/BookIt.IntegrationTests.csproj
+              dotnet test --project tests/BookIt.IntegrationTests/BookIt.IntegrationTests.csproj
               --no-build --configuration $(buildConfiguration)
-              --logger trx --results-directory $(Agent.TempDirectory)
+              --report-xunit-trx --results-directory $(Agent.TempDirectory)
             displayName: "Integration tests"
             env:
               Sql__Host: localhost
